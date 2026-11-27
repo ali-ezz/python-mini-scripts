@@ -1,12 +1,12 @@
-"""Small helper that demonstrates building the word 'sigma'.
+"""Return the word "sigma" as a string.
 
-The original file iteratively printed single letters; this version
-exposes a testable function that returns the assembled string.
+`build_sigma()` takes no input and always returns the fixed string
+"sigma". Running the file prints it.
 """
 
 
 def build_sigma() -> str:
-    """Return the string 'sigma'."""
+    """Return the fixed string "sigma"."""
     return "sigma"
 
 

@@ -1,11 +1,11 @@
 [project]
-name = "simple-python-utils"
+name = "python-mini-scripts"
 version = "0.1.0"
-description = "Small collection of Python utility scripts"
+description = "Small Python scripts with tests."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
-authors = [ { name = "Your Name", email = "you@example.com" } ]
+authors = [ { name = "Ali Alyan" } ]
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",

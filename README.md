@@ -1,59 +1,100 @@
-# simple-python-utils
+# Python Mini Scripts
 
-Small collection of beginner Python utility scripts and exercises.
+A few small Python scripts (Roman numerals, max, digits to words, dice, emoticons to emoji) with pytest tests.
 
-Badges
-------
-
-[![Python CI](https://github.com/ali-ezz/simple-python-utils/actions/workflows/python-ci.yml/badge.svg)](https://github.com/ali-ezz/simple-python-utils/actions)
-[![CodeQL](https://github.com/ali-ezz/simple-python-utils/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/ali-ezz/simple-python-utils/actions)
-[![Coverage Status](https://codecov.io/gh/ali-ezz/simple-python-utils/branch/main/graph/badge.svg)](https://codecov.io/gh/ali-ezz/simple-python-utils)
-[![Release](https://img.shields.io/github/v/release/ali-ezz/simple-python-utils?color=brightgreen)](https://github.com/ali-ezz/simple-python-utils/releases)
+[![Tests](https://github.com/ali-ezz/python-mini-scripts/actions/workflows/tests.yml/badge.svg)](https://github.com/ali-ezz/python-mini-scripts/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Overview
---------
+```text
+$ python from_roman_to_english.py XIV
+14
+$ python number_to_words.py 2024
+two zero two four
+$ python max_number.py
+4
+$ python sigma.py
+sigma
+$ python symbol_to_emoji.py
+🙂 🙁
+```
 
-This repository contains a few small utilities:
+This output is from a real run of each script on 2026-11-27 (Python 3.14).
 
-- `from_roman_to_english.py` - convert Roman numerals to integers (`roman_to_int`).
-- `max_number.py` - simple `find_max` helper.
-- `number_to_words.py` - convert digits to spoken words.
-- `roll_dice.py` - small `Dice` class that rolls six-sided dice.
-- `sigma.py` - tiny example returning the string "sigma".
-- `symbol_to_emoji.py` - map text emoticons to emoji characters.
+## What it does
 
-Getting started
----------------
+- `from_roman_to_english.py`: converts a Roman numeral to an integer with `roman_to_int(s)`. Example: `python from_roman_to_english.py XIV` prints `14`.
+- `max_number.py`: returns the largest item in a non-empty list with `find_max(numbers)`. It raises `ValueError` for an empty list. The script prints a fixed example (`4`).
+- `number_to_words.py`: says each digit of a string as a word with `number_to_words(num_str)`. Example: `python number_to_words.py 2024` prints `two zero two four`. Any non-digit character becomes `!`.
+- `roll_dice.py`: `Dice().roll(count=2)` returns a tuple of random six-sided dice results, for example `(1, 6)`.
+- `sigma.py`: `build_sigma()` returns the fixed string `"sigma"`. It takes no input.
+- `symbol_to_emoji.py`: `emojify_text(text)` replaces the emoticons `;)`, `:)`, `:(` and `:|` with emoji, and leaves other words unchanged. Example: `python symbol_to_emoji.py` prints `🙂 🙁`.
 
-1. Create a virtual environment and activate it:
+## Setup and run
+
+Requires Python 3 (CI uses Python 3.12).
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-```
-
-2. Install test dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-Running tests
--------------
-
-Run the test suite with:
+Run a script with its file name, for example:
 
 ```bash
-pytest -q
+python from_roman_to_english.py MMXXVI
 ```
 
-Contributing
-------------
+## Running the tests
+
+```bash
+pytest
+```
+
+The tests are in `tests/test_basic.py`. The GitHub Actions workflow in `.github/workflows/tests.yml` runs them on every push to `main` and on every pull request.
+
+## Results
+
+- The local run of `pytest` passed all 6 tests (Python 3.14.7, 2026-11-27).
+- The CI badge shows the status of the latest run of `.github/workflows/tests.yml`.
+
+## What was checked, and what is not verified
+
+- Checked: the 6 unit tests above, and one manual run of each script (output shown at the top).
+- Not verified: the CI run on Python 3.12 was checked only through the workflow badge. Random output of `roll_dice.py` is not tested for fairness, and the scripts are not tested with inputs beyond the unit tests.
+
+## Limitations
+
+- `roman_to_int` does not check that the input is a valid Roman numeral. For example, `IIII` returns `4` and `IC` returns `99`.
+- `number_to_words` reads one digit at a time. It does not spell whole numbers such as `twenty`.
+- `symbol_to_emoji.py` knows only four emoticons.
+- `roll_dice.py` uses the standard `random` module, which is not suitable for security-sensitive randomness.
+
+## Project structure
+
+```text
+.
+├── from_roman_to_english.py
+├── max_number.py
+├── number_to_words.py
+├── roll_dice.py
+├── sigma.py
+├── symbol_to_emoji.py
+├── tests/
+│   └── test_basic.py
+├── requirements.txt
+├── pyproject.toml
+└── .github/workflows/tests.yml
+```
+
+## Author and credits
+
+Written by Ali Alyan. No external data sources are used.
+
+## Contributing
 
 See `CONTRIBUTING.md` for guidelines on submitting issues and pull requests.
 
-License
--------
+## License
 
-This project is licensed under the MIT License - see the `LICENSE` file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file.
