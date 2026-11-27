@@ -56,12 +56,12 @@ The tests are in `tests/test_basic.py`. The GitHub Actions workflow in `.github/
 ## Results
 
 - The local run of `pytest` passed all 6 tests (Python 3.14.7, 2026-11-27).
-- The CI badge shows the status of the latest run of `.github/workflows/tests.yml`.
+- The GitHub Actions run of `.github/workflows/tests.yml` on Python 3.12 passed. The badge at the top shows the status of the latest run.
 
 ## What was checked, and what is not verified
 
-- Checked: the 6 unit tests above, and one manual run of each script (output shown at the top).
-- Not verified: the CI run on Python 3.12 was checked only through the workflow badge. Random output of `roll_dice.py` is not tested for fairness, and the scripts are not tested with inputs beyond the unit tests.
+- Checked: the 6 unit tests above, the GitHub Actions run on Python 3.12, and one manual run of each script (output shown at the top).
+- Not verified: random output of `roll_dice.py` is not tested for fairness, and the scripts are not tested with inputs beyond the unit tests.
 
 ## Limitations
 
